@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SketchMarket | إبداع بلا حدود</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1; /* Indigo */
+            --primary-glow: rgba(99, 102, 241, 0.2);
+            --bg: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --radius: 24px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+
+        body {
+            background-color: var(--bg);
+            background-image: radial-gradient(circle at top right, #1e293b, #0f172a);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* --- الهيدر الزجاجي --- */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 1.5rem;
+            background: linear-gradient(to right, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        /* --- قسم التصنيفات --- */
+        .categories {
+            display: flex;
+            gap: 12px;
+            margin: 2rem 0;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .chip {
+            padding: 8px 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 100px;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: 0.3s;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .chip.active, .chip:hover {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        /* --- شبكة الكروت --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .art-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            border: 1px solid var(--glass-border);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .art-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .image-wrapper {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .art-card:hover .image-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .card-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .price-tag {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: #fbbf24;
+        }
+
+        .btn-main {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+
+        .btn-main:hover {
+            background: #4f46e5;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px var(--primary-glow);
+        }
+
+        /* --- فوتر مودرن --- */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--glass-border);
+            margin-top: 50px;
+        }
+
+        /* --- تحسينات الموبايل --- */
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+            .nav-container { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <div class="logo">weka branding</div>
+        <div style="display:flex; gap:20px;">
+        <a href="من نحن.html" style="color: #ffffff;">
+            <span style="cursor:pointer"> من نحن</span>
+        </a>
+        </div>
+        <button class="btn-main" style="padding: 8px 20px; font-size: 0.8rem;">دخول الفنانين</button>
+    </div>
+</header>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 40px 20px;">
+    
+    <section style="margin-bottom: 40px;">
+        <h1 style="font-size: 2.5rem; margin-bottom: 10px;">اكتشف مجموعتك <span style="color:var(--primary)">التالية</span></h1>
+        <p style="color: var(--text-muted)">اسكيتشات رقمية عالية الدقة، جاهزة لمشاريعك الإبداعية.</p>
+
+        <div class="categories">
+            <div class="chip active">الكل</div>
+        </div>
+    </section>
+
+    <section class="grid">
+        <article class="art-card">
+            <div class="image-wrapper">
+                <div class="badge">الأكثر مبيعاً</div>
+                <img src="Gemini_Generated_Image_hnmo2bhnmo2bhnmo.png" alt="Art">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">اسكيتش بستايل رمضاني </h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted)">اسكيتش يدوي رقمي بأسلوب التظليل الكلاسيكي.</p>
+                <div class="card-info">
+                    <span class="price-tag">155 EGP</span>
+                    <a href="صفحة الشراء .html">
+    <button class="btn-main">اقتنِ الآن</button>
+</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="art-card">
+            <div class="image-wrapper">
+                <div class="badge">جديد</div>
+                <img src="Gemini_Generated_Image_e8nb28e8nb28e8nb.jpeg" alt="Art">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">سكيتش بتصميمك الخاص</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted)">سكيتش مبني علي خيالك الخاص</p>
+                <div class="card-info">
+                    <span class="price-tag">185 EGP</span>
+                    <a href="صفحة الشراء 2 .html">
+                   <button class="btn-main">اقتني الآن</button>
+                   </a>
+                </div>
+            </div>
+        </article>
+
+        <article class="art-card">
+            <div class="image-wrapper">
+                <img src="WhatsApp Image 2025-12-16 at 1.32.49 PM.jpeg" alt="Art">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">سكيتش مميز بيك   </h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted)">كل ما تتخيله ينفذ علي سكيتش </p>
+                <div class="card-info">
+                    <span class="price-tag">280 EGP</span>
+                  <a href="صفحة الشراء 3 .html">  
+                    <button class="btn-main">اقتني الآن</button>
+                    </a>
+                </div>
+            </div>
+        </article>
+        <article class="art-card">
+            <div class="image-wrapper">
+                <img src="Gemini_Generated_Image_ini2e7ini2e7ini2.png" alt="Art">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">تصميم بصورتك الشخصية  </h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted)">سكيتش بتصميم خاص لصورتك </p>
+                <div class="card-info">
+                    <span class="price-tag">155 EGP</span>
+                    <a href="صفحة الشراء 4 .html">
+    <button class="btn-main">اقتنِ الآن</button>
+</a>
+                </div>
+            </div>
+        </article>
+        <article class="art-card">
+            <div class="image-wrapper">
+                <img src="Space.jpg" alt="Art">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">سكيتش الفضاء </h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted)">لو بتحب الفضاء والنجوم فالاسكيتش ده مناسب ليك .</p>
+                <div class="card-info">
+                    <span class="price-tag">155 EGP</span>
+                    <a href="صفحة الشراء 5 .html">
+    <button class="btn-main">اقتنِ الآن</button>
+</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="art-card">
+            <div class="image-wrapper">
+                <img src="Gemini_Generated_Image_5as6yi5as6yi5as6.png" alt="Art">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">سكيتش تحدي 90 يوم  zox </h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted)">سكيتش zox اليومي لتحدي 90 يوم </p>
+                <div class="card-info">
+                    <span class="price-tag">155 EGP</span>
+                    <a href="صفحة الشراء 6 .html">
+    <button class="btn-main">اقتنِ الآن</button>
+</a>
+                </div>
+            </div>
+        </article>
+
+    </section>
+    
+</main>
+
+<footer>
+    <p> صنع بكل حب من WEKABRANDING </p>
+</footer>
+
+</body>
+</html>
